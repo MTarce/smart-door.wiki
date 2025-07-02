@@ -4,7 +4,7 @@
 
 ![BH1750_beide_Modelle](https://github.com/user-attachments/assets/8e05980d-c396-4f06-af8e-c63ba1377adf)
 
-[Datasheet:](https://cdn.awsli.com.br/821/821277/arquivos/Datasheet%20bh1750fvi-e.pdf)
+[Datasheet - BH1750:](https://cdn.awsli.com.br/821/821277/arquivos/Datasheet%20bh1750fvi-e.pdf)
 
 **Descrição:** Sensor digital de luz que mede a intensidade da luz em lux(lx). Possui diferentes modos de operação que afetam o tempo de medição,precisão e consumo de energia. O modo escolhido vai depender do projeto que pode estar visando **rapidez, precisão ou consumo**.
 
