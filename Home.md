@@ -36,4 +36,14 @@ Pinos utilizados:
 
 ### 1.1 Programando o BH1750
 
+**Identificando as funções necessarias:**
+
+No arquivo _bh1750fvi.h_ da biblioteca disponibilizada foram utilizadas as seguintes funções para inicializar e fazer a leitura respectivamente.
+
+`void lightSensor_begin(uint8_t address, uint8_t mode_of_operation);`
+
+`uint16_t lightSensor_meter();`
+
+
+
 
