@@ -30,6 +30,6 @@ Pinos utilizados:
 * SDA --> 06
 * SCL --> 07
 
-
+### 1.1 Programando o BH1750
 
 
