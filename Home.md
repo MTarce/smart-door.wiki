@@ -30,6 +30,10 @@ Pinos utilizados:
 * SDA --> 06
 * SCL --> 07
 
+![WhatsApp Image 2025-07-03 at 15 17 57 (1)](https://github.com/user-attachments/assets/36cc1d5e-d631-41af-bbc3-a0f1f012137f)
+![circuit_image](https://github.com/user-attachments/assets/fac0f44e-651b-4d7b-8404-1719a1663cd2)
+
+
 ### 1.1 Programando o BH1750
 
 
