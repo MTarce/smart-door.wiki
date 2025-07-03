@@ -25,7 +25,7 @@ Para o uso desse componente no SIP é necessario utilizar uma biblioteca já exi
 
 https://github.com/ebrezadev/BH1750FVI-Light-Intensity-Sensor-C-Driver 
 
-Pinos utilizandos: 
+Pinos utilizados: 
 
 * SDA --> 06
 * SCL --> 07
