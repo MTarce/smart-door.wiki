@@ -62,8 +62,8 @@ Pino utilizado:
 
 ## 3.Configurando e utilizando MQTT 
 
-<img width="900" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
+<img width="850" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
 
-<img width="900" height="400" alt="teste_pub_switch" src="https://github.com/user-attachments/assets/854c0943-3021-4ec9-bec1-81688a6fead5" />
+<img width="850" height="400" alt="teste_pub_switch" src="https://github.com/user-attachments/assets/854c0943-3021-4ec9-bec1-81688a6fead5" />
 
 
