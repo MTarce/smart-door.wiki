@@ -44,6 +44,9 @@ No arquivo _bh1750fvi.h_ da biblioteca disponibilizada foram utilizadas as segui
 
 `uint16_t lightSensor_meter();`
 
+![WhatsApp Image 2025-07-13 at 18 58 47](https://github.com/user-attachments/assets/17d222b3-4216-4f3a-a998-583b35e1048d)
+
+
 
 ## 2. ReedSwitch (Sensor Magnético MC-38)
 
@@ -52,6 +55,9 @@ No arquivo _bh1750fvi.h_ da biblioteca disponibilizada foram utilizadas as segui
 Pino utilizado: 
 
 * GPIO02
+
+
+![WhatsApp Image 2025-07-13 at 19 01 34](https://github.com/user-attachments/assets/2343c9e5-ba9a-4989-83cd-ad87163d7b62)
 
 
 
