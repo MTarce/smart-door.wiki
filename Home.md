@@ -98,7 +98,7 @@ void HT_Yield_Task(void *arg) {
 }
 ```
 
-4) Como o existe um TIME_OUT necessário dentro da função `HT_MQTT_Connect()` para conexão do broker, e esse tempo é inicialmente é 60s, foi modificado esse valor para 5min (300000ms) dentro do arquivo `HT_MQTT_Api.h`. Portanto a cada 5 minutos a conexão com o MQTT é restabelecida.
+4) Como o existe um TIME_OUT necessário dentro da função `HT_MQTT_Connect()` para conexão do broker, e esse tempo é inicialmente 60s, foi modificado esse valor para 5min (300000ms) dentro do arquivo `HT_MQTT_Api.h`. Portanto a cada 5 minutos a conexão com o MQTT é restabelecida.
 
 ```c
 #define MQTT_GENERAL_TIMEOUT 300000
