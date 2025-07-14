@@ -62,6 +62,17 @@ Pino utilizado:
 
 ## 3.Configurando e utilizando MQTT 
 
+### 3.1 Organizando as funções:
+
+1) O primeiro passo foi buscar as funções de inicialização da rede NB-IoT para depois configurar o protoloco MQTT. Portanto, o arquivo _HT_MQTT_API.c_ está organizado dessa maneira.
+
+2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task _void HT_Yield_Task(void *arg)_ e uma condição de if dentro de _HT_MQTT_Connect()_ 
+`if(mqtt_client->ping_outstanding == 0) {
+            if ((MQTTStartRECVTask(mqtt_client)) != SUCCESS){
+                return 1;
+            }
+        }`
+
 <img width="850" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
 
 <img width="850" height="400" alt="teste_pub_switch" src="https://github.com/user-attachments/assets/854c0943-3021-4ec9-bec1-81688a6fead5" />
