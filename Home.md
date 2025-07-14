@@ -66,7 +66,7 @@ Pino utilizado:
 
 1) O primeiro passo foi buscar as funções de inicialização da rede NB-IoT para depois configurar o protoloco MQTT. Portanto, o arquivo `HT_MQTT_API.c` está organizado dessa maneira.
 
-2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task `void HT_Yield_Task(void *arg)` e uma condição de if dentro de `HT_MQTT_Connect()` 
+2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task `void HT_Yield_Task(void *arg)` e uma condição de if dentro de `HT_MQTT_Connect()`. A função foi removida para resolver o problema. 
 
 ```c
 if(mqtt_client->ping_outstanding == 0) {
@@ -75,7 +75,49 @@ if(mqtt_client->ping_outstanding == 0) {
     }
 }
 ```
+3) Durante os testes de publishe e subscribe a conexão com o MQTT era encerrada em um tempo de 60s, inicialmente porém não existia reconexão automatica. A solução foi implementar dentro da função `static void HT_YieldThread(void *arg)` um lógica para manter ativo o MQTT. 
+```c
+void HT_Yield_Task(void *arg) {
+    while (1) {
+        int rc = MQTTYield(&mqttClient, 100); // 100ms para evitar uso excessivo da CPU
 
+        if (rc != 0) {
+            printf("MQTT Disconnected,Trying to reconnect...\n");
+            // Tentar reconectar indefinidamente
+            while (HT_FSM_MQTTConnect() == HT_NOT_CONNECTED) {
+                vTaskDelay(pdMS_TO_TICKS(3000)); // espera 3s antes de tentar de novo
+                printf("Retrying MQTT connection...\n");
+            }
+
+            HT_FSM_Topic_Subscribe(); // Reinscreve após reconectar
+            printf("MQTT Reconnected!\n");
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(100)); // um pequeno delay para não travar CPU
+    }
+}
+```
+
+4) Como o existe um TIME_OUT necessário dentro da função `HT_MQTT_Connect()` para conexão do broker, e esse tempo é inicialmente é 60s, foi modificado esse valor para 5min (300000ms) dentro do arquivo `HT_MQTT_Api.h`. Portanto a cada 5 minutos a conexão com o MQTT é restabelecida.
+
+```c
+#define MQTT_GENERAL_TIMEOUT 300000
+
+/* Defines  ------------------------------------------------------------------*/
+#define HT_MQTT_KEEP_ALIVE_INTERVAL 240                   /**</ Keep alive interval in ms. */
+#define HT_MQTT_VERSION 4                                 /**</ MQTT protocol version. */
+
+#if MQTT_TLS_ENABLE == 1
+#define HT_MQTT_PORT   8883                               /**</ MQTT TCP TLS port. */
+#else
+#define HT_MQTT_PORT   1883                               /**</ MQTT TCP port. */
+#endif
+
+#define HT_MQTT_SEND_TIMEOUT      300000                  /**</ MQTT TX timeout. */
+#define HT_MQTT_RECEIVE_TIMEOUT   300000                  /**</ MQTT RX timeout. */
+#define HT_MQTT_BUFFER_SIZE 1024                          /**</ Maximum MQTT buffer size. */
+#define HT_SUBSCRIBE_BUFF_SIZE  6                         /**</ Maximum buffer size to received from MQTT subscribe. */
+```
 
 <img width="850" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
 
