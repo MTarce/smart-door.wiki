@@ -68,8 +68,12 @@ Pino utilizado:
 
 2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task _void HT_Yield_Task(void *arg)_ e uma condição de if dentro de _HT_MQTT_Connect()_ 
 
-<img width="850" height="400" alt="image" src="https://github.com/user-attachments/assets/bf148882-f5f7-487d-b8eb-d37b4ccd37ab" />
-
+```c
+if(mqtt_client->ping_outstanding == 0) {
+    if ((MQTTStartRECVTask(mqtt_client)) != SUCCESS){
+        return 1;
+    }
+}
 
 
 <img width="850" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
