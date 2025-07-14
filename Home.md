@@ -38,7 +38,7 @@ Pinos utilizados:
 
 **Identificando as funções necessarias:**
 
-No arquivo _bh1750fvi.h_ da biblioteca disponibilizada foram utilizadas as seguintes funções para inicializar e fazer a leitura respectivamente.
+No arquivo `bh1750fvi.h` da biblioteca disponibilizada foram utilizadas as seguintes funções para inicializar e fazer a leitura respectivamente.
 
 `void lightSensor_begin(uint8_t address, uint8_t mode_of_operation);`
 
@@ -64,9 +64,9 @@ Pino utilizado:
 
 ### 3.1 Organizando as funções:
 
-1) O primeiro passo foi buscar as funções de inicialização da rede NB-IoT para depois configurar o protoloco MQTT. Portanto, o arquivo _HT_MQTT_API.c_ está organizado dessa maneira.
+1) O primeiro passo foi buscar as funções de inicialização da rede NB-IoT para depois configurar o protoloco MQTT. Portanto, o arquivo `HT_MQTT_API.c` está organizado dessa maneira.
 
-2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task _void HT_Yield_Task(void *arg)_ e uma condição de if dentro de _HT_MQTT_Connect()_ 
+2) Durante os teste de conectividade do MQTT, estava ocorrendo um conflito de verificação de recebimentdo da dados via MQTT. Esse conflito ocorria entre a task `void HT_Yield_Task(void *arg)` e uma condição de if dentro de `HT_MQTT_Connect()` 
 
 ```c
 if(mqtt_client->ping_outstanding == 0) {
@@ -74,6 +74,7 @@ if(mqtt_client->ping_outstanding == 0) {
         return 1;
     }
 }
+```
 
 
 <img width="850" height="400" alt="teste_sub" src="https://github.com/user-attachments/assets/bd8e4d9c-7ca3-44fe-9653-12b36140f0b2" />
