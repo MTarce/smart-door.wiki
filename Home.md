@@ -67,7 +67,7 @@ Pino utilizado:
 
 **Descrição:** Ele ativa (emite som) quando a entrada está em nível baixo (LOW / 0V) e desativa (fica silencioso) quando a entrada está em nível alto (HIGH / 3.3V ou 5V dependendo da alimentação).
 
-Pinos utilizados: GPIO 04
+Pinos utilizados: GPIO 10
 
 ## 4. Configurando e utilizando MQTT 
 
