@@ -119,12 +119,85 @@ Abaixo tem-se a primeira leitura usando o sensor:
 
 ![image](https://github.com/user-attachments/assets/40ecc461-e3ac-400d-9f3b-049ae3264cb2)
 
+[Datasheet - MC-38](https://blogmasterwalkershop.com.br/arquivos/datasheet/Datasheet%20MC-38.pdf)
+
+O sensor magnético MC-38 é um componente eletrônico utilizado em sistemas de alarme para detectar a abertura ou fechamento de portas e janelas. Ele consiste em duas partes: um interruptor reed (que funciona como sensor) e um ímã. Quando o ímã se aproxima do interruptor, ele fecha o circuito, indicando que a porta ou janela está fechada. Quando o ímã se afasta, o circuito se abre, indicando que a porta ou janela foi aberta. 
+
 Pino utilizado: 
 
 * GPIO02
 
 
 ![WhatsApp Image 2025-07-13 at 19 01 34](https://github.com/user-attachments/assets/2343c9e5-ba9a-4989-83cd-ad87163d7b62)
+
+### 2.1 Programando o Reed-Switch
+
+Como o sensor é somente entrada digital fica mais simples de implementar, pois é somente preciso configurar o pino e elaborar as lógicas para uso como mostrado abaixo: 
+
+```c
+#define SAMPLES 32000
+
+// GPIO02 - ReedSwitch
+#define REED_SWITCH_INSTANCE 0               /**</ REED_SWITCH pin instance. */
+#define REED_SWITCH_PIN 2                    /**</ REED_SWITCH pin number. */
+#define REED_SWITCH_PAD_ID 13                /**</ REED_SWITCH Pad ID. */
+#define REED_SWITCH_PAD_ALT_FUNC PAD_MuxAlt0 /**</ Button pin alternate function. */
+
+void ReedSwitchInit(void)
+{
+    GPIO_InitType GPIO_InitStruct = {0};
+    GPIO_InitStruct.af = REED_SWITCH_PAD_ALT_FUNC;
+    GPIO_InitStruct.pad_id = REED_SWITCH_PAD_ID;
+    GPIO_InitStruct.gpio_pin = REED_SWITCH_PIN;
+    GPIO_InitStruct.pin_direction = GPIO_DirectionInput;
+    GPIO_InitStruct.instance = REED_SWITCH_INSTANCE;
+
+    HT_GPIO_Init(&GPIO_InitStruct);
+}
+
+ReadState ReedSwitchGetState(void)
+{
+    uint32_t filter = 0;
+    for (int i = 0; i < SAMPLES; i++)
+    {
+        filter += HT_GPIO_PinRead(REED_SWITCH_INSTANCE, REED_SWITCH_PIN);
+    }
+    filter /= SAMPLES;
+    if (filter == 1)
+    {
+        return kOpen;
+    }
+    return kClose;
+}
+
+uint8_t ChangeState(void)
+{
+    static uint8_t estadoAnterior = 0;
+    uint8_t estadoAtual = ReedSwitchGetState();
+
+    if (estadoAtual != estadoAnterior)
+    {
+        if (estadoAnterior == 1 && estadoAtual == 0)
+        {
+            HT_MQTT_Publish(&mqttClient, topic_door,(uint8_t*)"OPEN", strlen("OPEN"), QOS0, 0, 0, 0);
+            printf("OPEN\n");
+        }
+        else if (estadoAnterior == 0 && estadoAtual == 1)
+        {
+            HT_MQTT_Publish(&mqttClient, topic_door,(uint8_t*)"CLOSE", strlen("CLOSE"), QOS0, 0, 0, 0);
+            printf("CLOSE\n");
+        }
+        estadoAnterior = estadoAtual;
+    }
+    vTaskDelay(pdMS_TO_TICKS(500));
+    return estadoAtual;
+}
+```
+- Acima temos uma lógica para debounce e outra para detectar mudança de estado.
+
+Aqui tem-se a leitura de exemplo de uso do Reed Switch:
+<img width="954" height="506" alt="image" src="https://github.com/user-attachments/assets/c56190f1-e9f0-49f5-8044-a7ccdd22eef3" />
+
 
 ## 3. Modulo Buzzer Low Level Trigger
 
@@ -173,7 +246,6 @@ void HT_Yield_Task(void *arg) {
     }
 }
 ```
-O arquivo 
 
 4) Como o existe um TIME_OUT necessário dentro da função `HT_MQTT_Connect()` para conexão do broker, e esse tempo é inicialmente 60s, foi modificado esse valor para 5min (300000ms) dentro do arquivo `HT_MQTT_Api.h`. Portanto a cada 5 minutos a conexão com o MQTT é restabelecida.
 
