@@ -209,6 +209,10 @@ Aqui tem-se a leitura de exemplo de uso do Reed Switch:
 
 Pinos utilizados: GPIO 10
 
+### 3.1 Programando o Modulo Buzzer Low Level Trigger
+
+
+
 ## 4. Configurando e utilizando MQTT 
 
 ### 4.1 Organizando as funções:
