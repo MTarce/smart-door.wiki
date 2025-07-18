@@ -31,18 +31,34 @@ Pinos utilizados:
 * SCL --> 07
 
 ![WhatsApp Image 2025-07-03 at 15 17 57 (1)](https://github.com/user-attachments/assets/36cc1d5e-d631-41af-bbc3-a0f1f012137f)
-![circuit_image](https://github.com/user-attachments/assets/fac0f44e-651b-4d7b-8404-1719a1663cd2)
 
 
 ### 1.1 Programando o BH1750
 
 **Identificando as funções necessarias:**
 
-No arquivo `bh1750fvi.h` da biblioteca disponibilizada foram utilizadas as seguintes funções para inicializar e fazer a leitura respectivamente.
+No arquivo `bh1750fvi.h` da biblioteca disponibilizada somente foi ajustado a _struct_ para tempos dos modos pois estava escrita na linguagem C++ e ficou reescrita dessa forma abaixo: 
 
-`void lightSensor_begin(uint8_t address, uint8_t mode_of_operation);`
+```c
+struct delay_time
+{
+  uint16_t continuous_h_1;
+  uint16_t continuous_h_2;
+  uint16_t continuous_l;
+  uint16_t one_time_h_1;
+  uint16_t one_time_h_2;
+  uint16_t one_time_l;
+};
 
-`uint16_t lightSensor_meter();`
+struct delay_time delay_time = {
+    .continuous_h_1 = CONTINUOUS_H_1_DELAY_DEFAULT,
+    .continuous_h_2 = CONTINUOUS_H_2_DELAY_DEFAULT,
+    .continuous_l = CONTINUOUS_L_DELAY_DEFAULT,
+    .one_time_h_1 = ONE_TIME_H_1_DELAY_DEFAULT,
+    .one_time_h_2 = ONE_TIME_H_2_DELAY_DEFAULT,
+    .one_time_l = ONE_TIME_L_DELAY_DEFAULT};
+```
+No arquivo `bh1750fvi_low_level.c` foi implementado usando as funções fornecidas do SDK para transmissão, leitura e inicialização do i2c.
 
 ![WhatsApp Image 2025-07-13 at 18 58 47](https://github.com/user-attachments/assets/17d222b3-4216-4f3a-a998-583b35e1048d)
 
@@ -106,6 +122,7 @@ void HT_Yield_Task(void *arg) {
     }
 }
 ```
+O arquivo 
 
 4) Como o existe um TIME_OUT necessário dentro da função `HT_MQTT_Connect()` para conexão do broker, e esse tempo é inicialmente 60s, foi modificado esse valor para 5min (300000ms) dentro do arquivo `HT_MQTT_Api.h`. Portanto a cada 5 minutos a conexão com o MQTT é restabelecida.
 
