@@ -406,6 +406,10 @@ Teste de publicação e subscribe dos acionamentos:
 <img width="1009" height="709" alt="teste_final" src="https://github.com/user-attachments/assets/269fc2a2-8098-4ccd-8e37-00155484154d" />
 
 
-## 6 Dificuldades encontradas: 
+## 6. Dificuldades encontradas: 
 
-1. 
+1. Nas funções de de transmissão e leitura por polling do i2c. Não consegui usa-lás para implementação do sensor BH1750 porém, depois de várias tentativas optei usar por ISR, que veio a funcionar perfeitamente.
+2. O entedimento das funções do uso do PWM por serem abstratas sem a visualização do sinal gerado. 
+3. A estrutura da conexão do MQTT, desde das configurações de rede antes de acionar o mqtt.
+4. A organização de funções em cada módulo separado, pois ainda não tenho tanta experiência em construções de projetos modulados.
+5. As demais dificuldades foram apresentadas durante os tópicos anteriores.
