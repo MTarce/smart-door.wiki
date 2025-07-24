@@ -404,3 +404,8 @@ Circuito completo com todos os componentes:
 
 Teste de publicação e subscribe dos acionamentos:   
 <img width="1009" height="709" alt="teste_final" src="https://github.com/user-attachments/assets/269fc2a2-8098-4ccd-8e37-00155484154d" />
+
+
+## 6 Dificuldades encontradas: 
+
+1. 
